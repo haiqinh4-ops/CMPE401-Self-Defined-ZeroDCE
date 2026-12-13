@@ -1,0 +1,26 @@
+{
+  "dataset": "LOL-v1 official 15-pair test, previously examined; exploratory, not independent confirmation",
+  "n_pairs": 15,
+  "checkpoint": "epoch 50 for all 7 models",
+  "device": "cuda:0",
+  "torch": "2.8.0+cu128",
+  "conditions": [
+    "clean",
+    "dark_0.5",
+    "dark_0.25",
+    "uneven",
+    "noise_0.02",
+    "noise_0.05",
+    "noise_0.10"
+  ],
+  "primary": "native PSNR; G selected on validation before this evaluation",
+  "secondary": "SSIM, MAE, stress results; all inference modes retained",
+  "noise_seed": "42000 + zero-based index; original test protocol",
+  "gamma": 0.5,
+  "clahe_clip": 2,
+  "clahe_grid": [
+    8,
+    8
+  ],
+  "near_saturation": "mean RGB >= 0.98"
+}

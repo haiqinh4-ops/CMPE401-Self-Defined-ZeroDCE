@@ -1,0 +1,25 @@
+{
+  "checkpoint": "epoch 50",
+  "dataset": "LOL-v1 official 15-pair test",
+  "image_size": "native for quality; 256x256 for timing",
+  "gamma": 0.5,
+  "clahe_clip": 2,
+  "clahe_grid": [
+    8,
+    8
+  ],
+  "conditions": [
+    "clean",
+    "dark_0.5",
+    "dark_0.25",
+    "uneven",
+    "noise_0.02",
+    "noise_0.05",
+    "noise_0.10"
+  ],
+  "noise_seed": "42000 + zero-based image index",
+  "near_saturation": "mean RGB >= 0.98",
+  "timing": "median 10 runs after 3 warmups; includes transfers; one image; CPU traditional methods",
+  "device": "cuda:0",
+  "torch": "2.8.0+cu128"
+}

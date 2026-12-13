@@ -1,0 +1,21 @@
+CMPE 401 | Three-minute presentation recording guide
+Haiqing Lyu
+
+Use the slides in order; speak naturally. Approximate target: 2:45–3:00 with pauses and visual pointing. The recording itself is not included.
+
+Slide 1 (0:00–0:30)
+Low-light images often lose visible detail, but aggressive enhancement can amplify noise and distort colors. This project reproduces Zero-DCE, a CVPR 2020 method that learns pixel-wise enhancement curves without normal-exposure training targets. The goal is to investigate whether adaptive exposure can improve image quality without adding network parameters.
+
+Slide 2 (0:30–1:00)
+Using LOL-v1, the training pool was split into 400 training and 85 validation pairs, with 15 official test pairs. Each of seven models uses the same seven-layer CNN, eight curve iterations, initialization and 50-epoch training budget. Only the exposure target changes. The original fixed target is 0.6. Round one tests two fixed alternatives and an adaptive rule.
+
+Slide 3 (1:00–1:40)
+The first adaptive model failed: its test PSNR was only 10.31 decibels, below the baseline of 11.87. On validation, its average output intensity was 0.656, much higher than the reference average of 0.444. The redesigned rule sets the target to 0.4 plus 0.6 times local input brightness. Two additional fixed targets help distinguish the effects of lower exposure from adaptive control.
+
+Slide 4 (1:40–2:15)
+The revised model achieved 14.56 decibels on validation and 14.35 on the exploratory test, compared with the baseline at 11.87 on test. Mean absolute error decreased by 26 percent, and the parameter count remained unchanged. G also exceeded the strongest fixed target in native PSNR. However, gamma correction still achieved higher structural similarity, so the learned model is not universally better.
+
+Slide 5 (2:15–3:00)
+Inference resolution also matters. Resizing to 256 pixels before enhancement increased PSNR to 15.18 decibels and reduced median runtime to 2.27 milliseconds, compared with 8.66 milliseconds at native resolution. Resizing may also remove fine details. Under strong noise, gamma correction remained more effective. Overall, this project demonstrates a complete reproduction, failure diagnosis, redesign and validation cycle. The test set was previously examined, so independent data and repeated seeds are important future work.
+
+Recording: use PowerPoint Record Slide Show, or OBS/screen recording with microphone. Export MP4, confirm audio and duration, and submit with the report and public GitHub URL.
