@@ -1,0 +1,20 @@
+{
+  "mode": "A_baseline",
+  "exposure_target": 0.6,
+  "adaptive_formula": null,
+  "epochs": 50,
+  "batch_size": 8,
+  "size": 256,
+  "lr": 0.0001,
+  "seed": 42,
+  "loss_weights": {
+    "exposure": 10,
+    "spatial": 1,
+    "color": 5,
+    "smooth": 200
+  },
+  "torch": "2.8.0+cu128",
+  "device": "cuda:0",
+  "smoke": false,
+  "checkpoint_selection": "final epoch"
+}

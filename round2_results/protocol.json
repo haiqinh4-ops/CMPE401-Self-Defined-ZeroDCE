@@ -1,0 +1,23 @@
+{
+  "dataset": "LOL-v1 training and validation only",
+  "new_models": {
+    "E_fixed040": 0.4,
+    "F_fixed045": 0.45,
+    "G_adaptive_v2": "adaptive_v2"
+  },
+  "conditions": [
+    "clean",
+    "uneven",
+    "noise_0.05",
+    "dark_0.25"
+  ],
+  "inference_modes": [
+    "native",
+    "resize256_upsample",
+    "curve256_native"
+  ],
+  "selection": "primary: clean validation native PSNR; secondary SSIM, MAE, stress metrics and visual quality; inference modes compared separately",
+  "prior_test": "official test already examined; future comparisons on it exploratory",
+  "noise_seed": "43000 + zero-based image index",
+  "training": "same settings as round one; no normal-exposure targets in training"
+}
